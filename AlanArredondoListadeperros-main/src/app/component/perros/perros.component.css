@@ -1,0 +1,22 @@
+.perfil-img {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+ 
+}
+
+.card {
+  border-radius: 300 px;
+  transition: box-shadow 0.3s ease, border 0.3s ease;
+  border: 1px solid transparent;
+}
+
+.card:hover {
+  border-color: #8c00ff; /* azul al pasar el mouse */
+  box-shadow: 0 0 20px rgba(150, 6, 163, 0.651);
+}
+
+.card.seleccionada {
+  border-color: #b9ec2b; /* verde al seleccionar */
+  box-shadow: 0 0 20px rgba(157, 209, 14, 0.6);
+}

@@ -1,0 +1,157 @@
+/* You can add global styles to this file, and also import other style files */
+ @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap");
+
+  :root {
+    --morado-claro: #e1bee7;
+    --morado-principal: #8e24aa;
+    --morado-oscuro: #4a148c;
+    --fondo-suave: #faf7fc;
+    --texto: #333;
+    --sombra: rgba(0, 0, 0, 0.15);
+  }
+
+  body {
+    font-family: "Poppins", sans-serif;
+    background: var(--fondo-suave);
+  }
+
+  
+  .navbar {
+    background: linear-gradient(90deg, var(--morado-principal), var(--morado-oscuro));
+    color: white;
+    padding: 14px 25px;
+    font-size: 1.1rem;
+    font-weight: 500;
+    border-bottom-left-radius: 20px;
+    border-bottom-right-radius: 20px;
+    box-shadow: 0 4px 10px var(--sombra);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    animation: fadeDown 0.5s ease-out;
+  }
+
+  .navbar p {
+    margin: 0;
+    letter-spacing: 0.5px;
+  }
+
+
+  .container {
+    margin-top: 40px;
+    max-width: 1200px;
+    background: rgba(196, 154, 209, 0.5);
+    padding: 25px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+    animation: fadeUp 0.5s ease-out;
+  }
+
+  h5 {
+    font-weight: 700;
+    color: var(--morado-oscuro);
+    margin-bottom: 1.5rem;
+  }
+
+ 
+  .card {
+    border: none;
+    border-radius: 18px;
+    background: #eac2fa;
+    box-shadow: 0 6px 15px rgba(142, 36, 170, 0.15);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    overflow: hidden;
+  }
+
+  .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(142, 36, 170, 0.25);
+  }
+
+  .card img {
+    width: 100%;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    object-fit: cover;
+    max-height: 250px;
+  }
+
+  /* ======== 5️⃣ ETIQUETAS Y TEXTO ======== */
+  label {
+    font-weight: 600;
+    color: var(--morado-principal);
+    font-size: 1rem;
+  }
+
+  strong {
+    color: var(--morado-oscuro);
+  }
+
+  ul {
+    list-style-type: circle;
+    padding-left: 1.5rem;
+  }
+
+  li {
+    color: var(--texto);
+    font-size: 0.95rem;
+    margin-bottom: 5px;
+  }
+
+  
+  .alert-info {
+    background: linear-gradient(135deg, var(--morado-claro), #ede7f6);
+    color: var(--morado-oscuro);
+    border: none;
+    border-radius: 12px;
+    padding: 20px;
+    font-weight: 600;
+    text-shadow: 0 1px 2px white;
+    animation: pulse 1.5s infinite ease-in-out;
+  }
+
+
+  .decoracion {
+    position: absolute;
+    top: -30px;
+    right: -30px;
+    width: 100px;
+    height: 100px;
+    background: radial-gradient(circle, var(--morado-principal), transparent);
+    border-radius: 50%;
+    opacity: 0.15;
+  }
+
+
+  @keyframes fadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fadeDown {
+    from {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes pulse {
+    0% {
+      opacity: 0.8;
+    }
+    50% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0.8;
+    }
+  }

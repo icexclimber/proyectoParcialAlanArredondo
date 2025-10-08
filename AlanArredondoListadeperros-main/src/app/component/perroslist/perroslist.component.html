@@ -1,0 +1,69 @@
+<head>
+  <link rel="stylesheet" href="C:\Users\user\Documents\Angular\AlanArredondoListadeperros-main\AlanArredondoListadeperros-main\src\styles.css" />
+</head>
+
+<nav class="navbar">
+  <p *ngIf="usuarioRegistrado; else infoAcceso">
+    👋 Hola <strong>{{ usuarioRegistrado.usuario }}</strong>, bienvenido
+  </p>
+  <ng-template #infoAcceso>
+    <p>🔒 Información de acceso</p>
+  </ng-template>
+</nav>
+
+<div class="container position-relative">
+  <div class="decoracion"></div>
+
+  <div class="row">
+
+    <div #Perro class="col-md-8">
+      <h5>🐾 Perros disponibles en Adopción</h5>
+      @for (perro of getPerrosFromService(); track perro; let indiceActual = $index) {
+        <div class="row mb-3">
+          <div class="offset-md-2 col-md-8">
+            <app-perros
+              [perro]="perro"
+              [indice]="indiceActual"
+              (selectedCard)="recibirValor($event)">
+            </app-perros>
+          </div>
+        </div>
+      }
+    </div>
+
+    <div #Descripcion class="col-md-4">
+      <div class="row mb-3">
+        <div class="col-12">
+          <label>🐶 Información del perro seleccionado</label>
+        </div>
+      </div>
+
+      <div class="card p-3" *ngIf="perros && perros[indiceSeleccionado]; else sinSeleccion">
+        <strong>📸 Foto:</strong>
+        <img
+          class="rounded mb-3"
+          [src]="perros[indiceSeleccionado].imagen"
+          alt="Foto del perro"
+        />
+
+        <div class="row mb-3">
+          <strong>🎂 Edad:</strong>
+          <div>{{ perros[indiceSeleccionado].edad }}</div>
+        </div>
+
+        <strong>📝 Descripción:</strong>
+        <ul>
+          @for (desc of perros[indiceSeleccionado].descripcion; track desc) {
+            <li>{{ desc }}</li>
+          }
+        </ul>
+      </div>
+
+      <ng-template #sinSeleccion>
+        <div class="alert alert-info text-center mt-4 shadow-sm">
+          🐕‍🦺 Selecciona un perro para ver sus detalles y encontrar a tu nuevo amigo.
+        </div>
+      </ng-template>
+    </div>
+  </div>
+</div>

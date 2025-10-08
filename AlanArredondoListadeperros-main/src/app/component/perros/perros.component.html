@@ -1,0 +1,22 @@
+<div class="card p-2" (click)="seleccionDeTarjeta()" [class.seleccionada]="tarjetaSeleccionada">
+  <div class="row align-items-center">
+    <div class="col-3 text-center">
+      <img
+        [src]="perro.imagen"
+        alt="Foto de {{ perro.nombre }}"
+        class="img-fluid rounded-circle perfil-img"
+      />
+    </div>
+
+    <div class="col-9">
+      <div class="row">
+        <div class="col-6 fw-bold">Apodo</div>
+        <div class="col-6">{{ perro.nombre }}</div>
+      </div>
+      <div class="row">
+        <div class="col-6 fw-bold">Raza</div>
+        <div class="col-6">{{ perro.raza | uppercase }}</div>
+      </div>
+    </div>
+  </div>
+</div>
